@@ -8,7 +8,7 @@ import { digestOf, messageFor } from '../lib/collection.mjs';
 import { checkCollection } from '../scripts/validate.mjs';
 
 const KEY = '22'.repeat(32);
-const ID = (c) => `rgb:${c.repeat(8)}-${c.repeat(7)}-${c.repeat(7)}-${c.repeat(7)}-${c.repeat(7)}-${c.repeat(7)}-${c.repeat(7)}`;
+const ID = (c) => `rgb:${c.repeat(8)}-${c.repeat(7)}-${c.repeat(7)}-${c.repeat(7)}-${c.repeat(7)}-${c.repeat(7)}`;
 function make(root, slug, items, { key = KEY, tamper = false } = {}) {
   const dir = join(root, slug); mkdirSync(dir, { recursive: true });
   const address = sign(key, 'x').address;
