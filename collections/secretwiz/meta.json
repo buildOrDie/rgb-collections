@@ -1,0 +1,12 @@
+{
+  "slug": "secretwiz",
+  "name": "SecretWiz",
+  "ticker": "SECWIZ",
+  "network": "mainnet",
+  "schema": "RGB21",
+  "supply": 4888,
+  "x": "https://x.com/secretwiz_rgb",
+  "minted_on": "MASKED launchpad",
+  "signer_role": "minting-platform",
+  "signing_address": "bc1pdg6x08nmgkectxfs7aj7cs6cw9z0gx593ksn50w8um52m4l4sznsmczvkp"
+}
