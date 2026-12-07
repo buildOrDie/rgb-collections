@@ -1,0 +1,41 @@
+name: Add my collection (no coding needed)
+description: Send us your collection's details and asset IDs, and we'll prepare the files with you.
+title: "Add collection: "
+labels: ["new collection"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for adding your collection 🙌 Fill this in and a maintainer will prepare the folder.
+        You'll still need to **sign one line** with your collection's wallet at the end: we'll send it to you here.
+  - type: input
+    id: name
+    attributes: { label: Collection name, placeholder: "My Collection" }
+    validations: { required: true }
+  - type: input
+    id: supply
+    attributes: { label: Total supply, placeholder: "4444" }
+    validations: { required: true }
+  - type: input
+    id: links
+    attributes: { label: Website and X account, placeholder: "https://… · https://x.com/…" }
+  - type: input
+    id: minted
+    attributes: { label: Where was it minted?, placeholder: "launchpad or platform name" }
+  - type: input
+    id: address
+    attributes: { label: Signing address (Taproot bc1p…), description: The wallet address you'll sign with. It must also appear in a post from your X account or on your website. }
+    validations: { required: true }
+  - type: input
+    id: proof
+    attributes: { label: Link to that public post or page }
+    validations: { required: true }
+  - type: textarea
+    id: items
+    attributes:
+      label: Asset IDs
+      description: One line per NFT, number then asset ID. For a big collection, attach a CSV or JSON file instead.
+      placeholder: |
+        1, rgb:xxxxxxxx-xxxxxxx-xxxxxxx-xxxxxxx-xxxxxxx-xxxxxxx-xxxxxxx
+        2, rgb:…
+    validations: { required: true }

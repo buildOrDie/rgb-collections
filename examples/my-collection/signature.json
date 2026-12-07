@@ -1,0 +1,6 @@
+{
+  "scheme": "bip322-simple",
+  "address": "bc1p_YOUR_SIGNING_ADDRESS",
+  "message": "rgb-collections v1 my-collection <digest printed by scripts/message.mjs>",
+  "value": "<the base64 signature your wallet gives you>"
+}

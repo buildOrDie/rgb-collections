@@ -1,0 +1,13 @@
+{
+  "slug": "my-collection",
+  "name": "My Collection",
+  "ticker": "MYC",
+  "network": "mainnet",
+  "schema": "RGB21",
+  "supply": 3,
+  "website": "https://example.com",
+  "x": "https://x.com/example",
+  "royalty": { "pct": 4, "address": "bc1p_YOUR_SIGNING_ADDRESS" },
+  "signer_role": "issuer",
+  "signing_address": "bc1p_YOUR_SIGNING_ADDRESS"
+}

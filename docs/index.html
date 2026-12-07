@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RGB collections lookup</title>
+<meta name="description" content="Check whether an RGB NFT belongs to a collection, from the public rgb-collections registry.">
+<style>
+  :root { --bg: #0e0e12; --card: #17171c; --line: #2a2a33; --fg: #f4f1ea; --mute: #9d9aa6; --acc: #f7931a; --ok: #3fd68f; --bad: #ff7a6b; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.5 Inter, system-ui, -apple-system, Segoe UI, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 16px 64px; }
+  h1 { font-size: 40px; letter-spacing: -.03em; margin: 0 0 8px; }
+  p.lead { color: var(--mute); margin: 0 0 28px; }
+  .box { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px; }
+  label { display: block; font-weight: 600; margin-bottom: 8px; }
+  input { width: 100%; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--line); background: #0b0b0e; color: var(--fg); font: 15px ui-monospace, SFMono-Regular, Menlo, monospace; }
+  input:focus { outline: 2px solid var(--acc); outline-offset: 1px; }
+  .res { margin-top: 16px; padding: 16px; border-radius: 12px; display: none; }
+  .res.ok { display: block; background: rgba(63,214,143,.1); border: 1px solid rgba(63,214,143,.4); }
+  .res.no { display: block; background: rgba(255,122,107,.08); border: 1px solid rgba(255,122,107,.35); }
+  .res b { font-size: 18px; }
+  h2 { font-size: 20px; margin: 40px 0 12px; }
+  .list { display: grid; gap: 10px; }
+  .c { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+  .c span { color: var(--mute); font-size: 14px; }
+  a { color: var(--acc); }
+  footer { margin-top: 48px; color: var(--mute); font-size: 14px; }
+</style></head>
+<body><main>
+  <h1>RGB collections</h1>
+  <p class="lead">Paste an RGB NFT's asset ID to see whether it's part of a registered collection. Every list here is signed by its collection.</p>
+  <div class="box">
+    <label for="q">Asset ID</label>
+    <input id="q" placeholder="rgb:xxxxxxxx-xxxxxxx-…" autocomplete="off" spellcheck="false">
+    <div id="res" class="res" role="status" aria-live="polite"></div>
+  </div>
+  <h2>Registered collections</h2>
+  <div id="list" class="list"><p class="lead">Loading…</p></div>
+  <footer>Data from <a href="https://github.com/buildOrDie/rgb-collections">github.com/buildOrDie/rgb-collections</a> (CC0). Being listed says where an NFT comes from, not that it's a good buy.</footer>
+</main>
+<script>
+const SRC = 'https://raw.githubusercontent.com/buildOrDie/rgb-collections/main/index.json';
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let idx = null;
+fetch(SRC, { cache: 'no-store' }).then((r) => r.json()).then((j) => {
+  idx = j;
+  const list = document.getElementById('list');
+  list.innerHTML = j.collections.length ? j.collections.map((c) => `<div class="c"><b>${esc(c.name)}</b><span>${Number(c.listed).toLocaleString()} of ${Number(c.supply).toLocaleString()} NFTs${c.minted_on ? ` · ${esc(c.minted_on)}` : ''}</span></div>`).join('') : '<p class="lead">No collections yet.</p>';
+  check();
+}).catch(() => { document.getElementById('list').innerHTML = '<p class="lead">Couldn\'t load the registry. Try again in a moment.</p>'; });
+const q = document.getElementById('q'), res = document.getElementById('res');
+function check() {
+  const v = q.value.trim();
+  if (!v || !idx) { res.className = 'res'; res.textContent = ''; return; }
+  const hit = idx.assets[v];
+  if (hit) {
+    const c = idx.collections.find((x) => x.slug === hit.collection) || {};
+    res.className = 'res ok';
+    res.innerHTML = `<b>✓ ${esc(c.name || hit.collection)} #${esc(hit.n)}</b><br><span>Signed by ${esc(c.signing_address)}${c.x ? ` · <a href="${esc(c.x)}" rel="noopener">${esc(c.x)}</a>` : ''}</span>`;
+  } else {
+    res.className = 'res no';
+    res.innerHTML = '<b>Not in the registry</b><br><span>This NFT isn\'t on any registered collection\'s list. It may be new, from an unregistered collection, or a look-alike. Check before buying.</span>';
+  }
+}
+q.addEventListener('input', check);
+</script>
+</body></html>
